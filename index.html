@@ -182,7 +182,7 @@ td.mono,th.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
 /* ---------- PIEZAS (con etiquetas legibles) ---------- */
 var PIECES=[
- {k:"P1",l:"Video general",n:"Video general de venta",d:"Hasta 4:30",s:"Arranca con drone al amanecer, recorre el viaje en orden (avión, hotel, playas, noches), tiene un bloque de testimonios con el micrófono de WhyNot y cierra con la emoción de la despedida. Sin locución: lo cuentan pasajeros y coordinadores.",r:"Video de venta Astros · Manifiesto Floripa El Festival"},
+ {k:"P1",l:"Video general",n:"Video general de venta",d:"Hasta 4:30",s:"Arranca con drone al amanecer, recorre el viaje en orden (llegada, hotel, playas, noches), tiene un bloque de testimonios con el micrófono de WhyNot y cierra con la emoción de la despedida. Sin locución: lo cuentan pasajeros y coordinadores.",r:"Video de venta Astros · Manifiesto Floripa El Festival"},
  {k:"P2",l:"Comercial web",n:"Comercial para la web",d:"Hasta 0:30",s:"Solo las tomas más espectaculares del viaje, una tras otra, con un texto corto centrado, #justliveit y logo.",r:"Presentación WhyNot"},
  {k:"C1",l:"Vlog · Hotelería",n:"Cápsula Hotelería",d:"Estilo vlog · 1:00–1:30",s:"Un día en el hotel contado con la hora en pantalla (09:00 desayuno → 22:30 previa). Habitaciones, pileta, playa, pasillos.",r:"Chill day · Floripa El Festival"},
  {k:"C2",l:"Vlog · Gastronomía",n:"Cápsula Gastronomía",d:"Estilo vlog · 1:00–1:30",s:"Palabras gigantes a pantalla completa (DESAYUNO, ALMUERZO, BUFFET), detalles de platos y el buffet recorrido con estabilizador.",r:"Gastronomía · Floripa El Festival"},
@@ -190,7 +190,7 @@ var PIECES=[
  {k:"C4",l:"Vlog · Actividades de noche",n:"Cápsula Actividades de noche",d:"Estilo vlog · 1:00–1:30",s:"Placa de título, corte muy rápido y color saturado. Una toma fuerte de cada fiesta.",r:"Nocturnas Astros"},
  {k:"C5",l:"Comercial · Coordinación",n:"Cápsula Coordinación",d:"Estilo comercial · 1:00–1:30",s:"Coordinadores hablándole al grupo, entrega de kits, reunión de bienvenida y entrevistas con nombre y rol en pantalla.",r:"Crucero Astros15"},
  {k:"C6",l:"Comercial · Seguridad",n:"Cápsula Control y Seguridad",d:"Estilo comercial · 1:00–1:30",s:"Ingresos ordenados, pulseras, conteo antes de subir al micro, servicio médico. Datos concretos en pantalla.",r:"Ninguna referencia lo muestra: nos diferencia"},
- {k:"C7",l:"Comercial · Transporte",n:"Cápsula Transporte aéreo y terrestre",d:"Estilo comercial · 1:00–1:30",s:"Ala del avión, valijas, micro con coordinador animando.",r:"Presentación WhyNot · Crucero Astros15"},
+ {k:"C7",l:"Comercial · Transporte",n:"Cápsula Transporte aéreo y terrestre",d:"Estilo comercial · 1:00–1:30",s:"Valijas, micro con coordinador animando y viajes entre actividades.",r:"Presentación WhyNot · Crucero Astros15"},
  {k:"RT1",l:"Real-Time · Parque",n:"Real-Time Parque (Agua Show)",d:"Hasta 1:00",s:"Reacciones en los toboganes, POV, cámara lenta en el agua. Solo música.",r:"Barco pirata · Floripa El Festival",rt:1},
  {k:"RT2",l:"Real-Time · Despedida",n:"Real-Time Fiesta de despedida (Gala)",d:"Hasta 1:00",s:"Previa de gala, llegada, pista, abrazos y retratos en cámara lenta, papelitos. Formato ancho con barras negras.",r:"Noche de gala · Floripa El Festival",rt:1},
  {k:"RT3",l:"Real-Time · P12",n:"Real-Time Parador P12",d:"Hasta 1:00",s:"Drone rasante, cartel de P12 a contraluz, saltos a cámara, pileta llena desde el aire.",r:"Último P12 · Floripa El Festival",rt:1},
@@ -213,9 +213,8 @@ function S(id,b,t,w,p,n){return {id:id,b:b,t:t,w:w,p:p,n:n||""}}
 /* ---------- DÍAS ---------- */
 var DAYS=[
 {id:"d29",wd:"Dom",dm:"29/11",date:"2026-11-29",dia:"Llegada, entrega de kits y reunión de bienvenida",noche:"Rota · Fiesta Vintage",
- goal:"Primeras emociones del viaje: el avión, la llegada al hotel y la bienvenida de los coordinadores. Hoy arrancan Transporte, Hotelería y Coordinación.",
+ goal:"Primeras emociones del viaje: la llegada al hotel y la bienvenida de los coordinadores. Hoy arrancan Transporte, Hotelería y Coordinación.",
  shots:[
-  S("d29-1","act","Ala del avión por la ventanilla","H",["C7","P1"],"Osmo apoyada en la ventanilla durante el descenso. Si se ve la isla o el mar, mejor. 15–20 segundos sin mover."),
   S("d29-3","act","Foto grupal de llegada al hotel","H",["FO"],"Todo el grupo en la entrada del hotel o junto al micro, con la bandera o el cartel de WhyNot si lo hay. Plano bien abierto."),
   S("d29-4","act","Coordinador dando la bienvenida en el micro","F",["C7","C5"],"Desde el fondo del pasillo, plano abierto con el coordinador de pie adelante hablando. Después primeros planos de caras escuchando y reaccionando. Grabar su audio con el DJI Mic 2."),
   S("d29-5","act","Primeras vistas de Floripa desde el micro","H",["C7","P1"],"Ace Pro o Osmo pegada al vidrio: playas, morros, el puente Hercílio Luz si aparece."),
@@ -393,7 +392,6 @@ var DAYS=[
  goal:"Cerrar Transporte, enviar los Real-Time de Día y de Noche y dejar todo respaldado por duplicado.",
  shots:[
   S("d07-1","act","Salida del hotel y último micro","F",["C7"],"El hotel quedando atrás desde la ventanilla del micro."),
-  S("d07-2","act","Despegue desde la ventanilla","H",["C7","P1"],"Osmo en la ventanilla al despegar: Floripa quedándose atrás."),
   S("d07-3","act","Fotos finales del grupo y del staff","H",["FO"],"Última foto grupal antes de salir del hotel."),
   S("d07-4","cie","Repasar las tomas de todo el viaje","F",[],"Ver la pestaña Todo el viaje y completar lo que falte."),
   S("d07-5","cie","Real-Time de Día enviado","F",["RT5"],"We Color, Ammo, P12, Joaquina y Agua Show."),
@@ -451,7 +449,6 @@ var R={
  p12:"Último P12 · @floripaelfestival",key:"Noche KEY · @floripaelfestival",bresh:"Bresh · @floripaelfestival",of:"Perfil de OneFive"
 };
 var EX={
- "d29-1":E("Vlog","Osmo Pocket apoyada en la ventanilla",R.pres+": abre con el ala del avión desde la ventanilla."),
  "d29-3":E("Foto","A7 IV · plano abierto",R.of+": la foto grupal masiva fue de sus publicaciones con más likes."),
  "d29-4":E("Comercial","A7 IV · DJI Mic 2 puesto en el coordinador",R.cru+": la coordinadora en el micro pregunta «¿cómo andan?» y pide un aplauso."),
  "d29-5":E("Vlog","Ace Pro 2 u Osmo Pocket pegada al vidrio",R.aft+": vistas desde el bus."),
@@ -541,7 +538,6 @@ var EX={
  "d06-6":E("Cámara lenta + foto","A7 IV · primer plano, en 50p",R.gala+": abrazos con llanto en cámara lenta."),
  "d06-7":E("Noche","A7 IV · plano muy abierto",R.bresh+": papelitos y escenario."),
  "d07-1":E("Vlog","Osmo Pocket",""),
- "d07-2":E("Vlog","Osmo Pocket en la ventanilla",R.pres+": ala del avión."),
  "d07-3":E("Foto","A7 IV · plano abierto",""),
  "tv-1":E("Comercial","A7 IV · DJI Mic 2",R.cru+": la coordinadora hablándole al grupo en el bus."),
  "tv-2":E("Comercial","A7 IV",""),
