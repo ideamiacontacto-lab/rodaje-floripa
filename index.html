@@ -99,6 +99,8 @@ h2 .hr{font-family:var(--mono);font-weight:500;font-size:12px;color:var(--muted)
 .empty{color:var(--muted);padding:14px 0}
 .shot .t small.ex{font-size:13.5px;color:var(--ink);font-weight:500;margin-top:4px}
 .shot .t small.ex b{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:2px 6px;border-radius:4px;margin-right:7px;vertical-align:1px}
+.shot .t small.pl{font-size:13.5px;color:var(--ink);font-weight:500;margin-top:6px}
+.shot .t small.pl b{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--ink);padding:1px 6px;border-radius:4px;margin-right:7px;vertical-align:1px}
 .shot .t small.ref{font-size:13px;font-style:italic;color:var(--muted);border-left:3px solid var(--y);padding-left:8px;margin-top:6px}
 .angles{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border-radius:12px;padding:10px 12px;margin:0 0 10px}
 .angles span{flex-basis:100%;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted)}
@@ -582,6 +584,92 @@ var EX={
  "d06-9":E("Vlog de coordinador","Osmo Pocket en manos de un coordinador o pasajero",R.cru+": la despedida de los coordinadores."),
  "d06-10":E("Desde arriba","Ace Pro 2 en el stick extendido",R.gala+": el momento más alto de la noche.")
 };
+/* Tipo de plano de las tomas con referencia */
+var PL={
+ "d29-3":"Gran plano general · frontal",
+ "d29-4":"Plano general desde el fondo del pasillo + primeros planos de caras",
+ "d29-5":"Plano general · subjetiva desde la ventanilla",
+ "d29-6":"Plano general frontal · el grupo entra hacia cámara",
+ "d29-7":"Plano detalle de manos",
+ "d29-8":"Subjetiva (POV) · travelling entrando a la habitación",
+ "d29-10":"Plano detalle en picado sobre la mesa + plano medio de los chicos",
+ "d29-11":"Plano general del salón + contraplano de caras",
+ "d29-12":"Plano general · frontal",
+ "d29-17":"Plano general · picado desde un rincón alto",
+ "d29-18":"Selfie · plano medio corto",
+ "d29-13":"Aéreo · picado que sube hasta gran plano general",
+ "d29-14":"Plano detalle + plano medio de grupos",
+ "d29-15":"Plano general del lugar + planos cerrados de baile",
+ "d30-1":"Plano detalle · travelling a la altura de las bandejas",
+ "d30-2":"Plano medio · sin mirar a cámara",
+ "d30-15":"Plano general · picado desde arriba del buffet",
+ "d30-4":"Plano medio dentro del micro",
+ "d30-5":"Plano general · cartel de fondo y grupo en primer término",
+ "d30-6":"Contrapicado desde abajo · plano cerrado desde lejos",
+ "d30-7":"Subjetiva (POV) desde el pecho",
+ "d30-8":"Ángulo bajo, al ras del agua",
+ "d30-10":"Gran plano general · picado desde un lugar alto",
+ "d30-11":"Plano medio corto · a la altura de los ojos",
+ "d30-20":"Aéreo · gran plano general en picado",
+ "d30-18":"Picado desde el stick",
+ "d30-12":"Primer plano + plano detalle de manos y caras pintadas",
+ "d30-13":"Plano general de la fila + plano detalle de manos con pulsera",
+ "d30-14":"Plano general muy abierto",
+ "d01-2":"Plano general frontal + primer plano de caras",
+ "d01-3":"Aéreo · cenital o subida",
+ "d01-4":"Primer plano · mirada a cámara",
+ "d01-6":"Plano detalle",
+ "d01-9":"Gran plano general · picado desde un lugar alto",
+ "d01-10":"Plano cerrado · DJ de espaldas con el público de frente",
+ "d01-11":"Primer plano",
+ "d01-15":"Selfie · plano medio corto",
+ "d01-16":"Picado desde el stick",
+ "d02-2":"Aéreo · travelling lateral y subida",
+ "d02-4":"Plano medio corto · mar de fondo",
+ "d02-6":"Aéreo rasante · frontal hacia la gente",
+ "d02-7":"Contraluz · siluetas en plano cerrado desde lejos",
+ "d02-13":"Plano general fijo · cámara baja en la arena, hacia el sol",
+ "d02-14":"Picado desde el stick",
+ "d02-9":"Plano general + planos cerrados",
+ "d02-10":"Primer plano · luces de fondo",
+ "d03-1":"Cenital de la cama + plano general del balcón",
+ "d03-3":"Plano medio · trípode a la altura de los ojos",
+ "d03-4":"Contraluz · cartel de fondo y grupo en primer término",
+ "d03-5":"Aéreo rasante · frontal desde el mar",
+ "d03-6":"Aéreo cenital",
+ "d03-7":"Contrapicado · cámara a ras del piso, plano muy abierto",
+ "d03-8":"Plano general + planos medios con estabilizador",
+ "d03-9":"Primer plano · mar de fondo",
+ "d03-14":"Contrapicado desde abajo del agua",
+ "d03-17":"Picado desde el stick",
+ "d03-13":"Plano general de la fila y el conteo",
+ "d04-2":"Subjetiva (POV) desde el pecho",
+ "d04-5":"Plano detalle de platos + plano medio de la mesa",
+ "d04-6":"Gran plano general · contrapicado desde abajo de la duna, o aéreo",
+ "d04-8":"Plano detalle + plano medio de grupos",
+ "d04-10":"Plano general muy abierto",
+ "d05-1":"Plano medio en la habitación + cenital de la cama",
+ "d05-2":"Plano detalle",
+ "d05-3":"Travelling por el pasillo + plano general desde el balcón",
+ "d05-11":"Subjetiva en mano · recorrida",
+ "d05-4":"Plano general + planos medios con estabilizador",
+ "d05-5":"Aéreo · gran plano general desde el mar",
+ "d05-6":"Plano detalle + plano general de las mesas",
+ "d05-8":"Plano medio corto · a cámara",
+ "d05-13":"Picado desde el stick + contrapicado desde abajo del agua",
+ "d06-1":"Plano medio en mano · recorrida",
+ "d06-4":"Plano medio corto · a cámara",
+ "d06-9":"Selfie · plano medio corto",
+ "d06-6":"Primer plano",
+ "d06-10":"Picado desde el stick",
+ "d06-7":"Plano general muy abierto",
+ "tv-1":"Plano medio del coordinador + primeros planos de caras",
+ "tv-5":"Plano detalle",
+ "tv-7":"Subjetiva desde la ventanilla + plano medio dentro del micro",
+ "tv-8":"Plano medio corto · a la altura de los ojos",
+ "tv-9":"Primer plano · mirada a cámara",
+ "tv-10":"Plano general de la pista + planos cerrados"
+};
 function devOf(x){if(!x)return null;var e=x.eq,st=x.st;
   if(/Timelapse/.test(st))return "Timelapse";if(/^Foto/.test(st))return "Fotos";if(/manos de/.test(e)&&/Osmo/.test(e))return "Osmo en manos de un pasajero";
   if(/stick/.test(e))return "Ace Pro 2 en el stick";if(/pechera/.test(e))return "Ace Pro 2 en el pecho";if(/sumergida|al ras del agua/.test(e))return "Ace Pro 2 en el agua";
@@ -622,7 +710,7 @@ function saveNote(id,text){
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function paraLine(s){if(!s.p.length)return "";return '<small class="para">'+s.p.map(function(k){var p=PK[k];return p.rt?'<b>'+esc(p.l)+'</b>':'<i>'+esc(p.l)+'</i>'}).join("")+'</small>'}
 function exLine(s){var x=EX[s.id];if(!x)return "";return '<small class="ex"><b>'+esc(x.st)+'</b>'+esc(x.eq)+'</small>'}
-function refLine(s){var x=EX[s.id];if(!x||!x.ref)return "";return '<small class="ref">Referencia: '+esc(x.ref)+'</small>'}
+function refLine(s){var x=EX[s.id];if(!x||!x.ref)return "";return (PL[s.id]?'<small class="pl"><b>Plano</b>'+esc(PL[s.id])+'</small>':'')+'<small class="ref">Referencia: '+esc(x.ref)+'</small>'}
 function whoTags(w){return w.split("").map(function(x){return '<span class="who '+x+'">'+WHO[x]+'</span>'}).join("")}
 function visible(s){return ui.who==="all"||s.w.indexOf(ui.who)>=0}
 function shotRow(s){
