@@ -190,7 +190,7 @@ var PIECES=[
  {k:"C4",l:"Vlog · Actividades de noche",n:"Cápsula Actividades de noche",d:"Estilo vlog · 1:00–1:30",s:"Placa de título, corte muy rápido y color saturado. Una toma fuerte de cada fiesta.",r:"Nocturnas Astros"},
  {k:"C5",l:"Comercial · Coordinación",n:"Cápsula Coordinación",d:"Estilo comercial · 1:00–1:30",s:"Coordinadores hablándole al grupo, entrega de kits, reunión de bienvenida y entrevistas con nombre y rol en pantalla.",r:"Crucero Astros15"},
  {k:"C6",l:"Comercial · Seguridad",n:"Cápsula Control y Seguridad",d:"Estilo comercial · 1:00–1:30",s:"Ingresos ordenados, pulseras, conteo antes de subir al micro, servicio médico. Datos concretos en pantalla.",r:"Ninguna referencia lo muestra: nos diferencia"},
- {k:"C7",l:"Comercial · Transporte",n:"Cápsula Transporte aéreo y terrestre",d:"Estilo comercial · 1:00–1:30",s:"Ala del avión, aeropuerto, valijas, micro con coordinador animando.",r:"Presentación WhyNot · Crucero Astros15"},
+ {k:"C7",l:"Comercial · Transporte",n:"Cápsula Transporte aéreo y terrestre",d:"Estilo comercial · 1:00–1:30",s:"Ala del avión, valijas, micro con coordinador animando.",r:"Presentación WhyNot · Crucero Astros15"},
  {k:"RT1",l:"Real-Time · Parque",n:"Real-Time Parque (Agua Show)",d:"Hasta 1:00",s:"Reacciones en los toboganes, POV, cámara lenta en el agua. Solo música.",r:"Barco pirata · Floripa El Festival",rt:1},
  {k:"RT2",l:"Real-Time · Despedida",n:"Real-Time Fiesta de despedida (Gala)",d:"Hasta 1:00",s:"Previa de gala, llegada, pista, abrazos y retratos en cámara lenta, papelitos. Formato ancho con barras negras.",r:"Noche de gala · Floripa El Festival",rt:1},
  {k:"RT3",l:"Real-Time · P12",n:"Real-Time Parador P12",d:"Hasta 1:00",s:"Drone rasante, cartel de P12 a contraluz, saltos a cámara, pileta llena desde el aire.",r:"Último P12 · Floripa El Festival",rt:1},
@@ -213,21 +213,19 @@ function S(id,b,t,w,p,n){return {id:id,b:b,t:t,w:w,p:p,n:n||""}}
 /* ---------- DÍAS ---------- */
 var DAYS=[
 {id:"d29",wd:"Dom",dm:"29/11",date:"2026-11-29",dia:"Llegada, entrega de kits y reunión de bienvenida",noche:"Rota · Fiesta Vintage",
- goal:"Primeras emociones del viaje: el avión, el aeropuerto, la llegada al hotel y la bienvenida de los coordinadores. Hoy arrancan Transporte, Hotelería y Coordinación.",
+ goal:"Primeras emociones del viaje: el avión, la llegada al hotel y la bienvenida de los coordinadores. Hoy arrancan Transporte, Hotelería y Coordinación.",
  shots:[
   S("d29-1","act","Ala del avión por la ventanilla","H",["C7","P1"],"Osmo apoyada en la ventanilla durante el descenso. Si se ve la isla o el mar, mejor. 15–20 segundos sin mover."),
-  S("d29-2","act","Salida del aeropuerto con las valijas","F",["C7","P1"],"Ir adelante del grupo caminando de espaldas con el Ronin: los chicos vienen hacia cámara con las valijas. Buscar a alguien que salude o grite de emoción."),
-  S("d29-3","act","Foto grupal de llegada al aeropuerto","H",["FO"],"Todo el grupo en la puerta del aeropuerto o junto al micro, con la bandera o el cartel de WhyNot si lo hay. Plano bien abierto."),
+  S("d29-3","act","Foto grupal de llegada al hotel","H",["FO"],"Todo el grupo en la entrada del hotel o junto al micro, con la bandera o el cartel de WhyNot si lo hay. Plano bien abierto."),
   S("d29-4","act","Coordinador dando la bienvenida en el micro","F",["C7","C5"],"Desde el fondo del pasillo, plano abierto con el coordinador de pie adelante hablando. Después primeros planos de caras escuchando y reaccionando. Grabar su audio con el DJI Mic 2."),
   S("d29-5","act","Primeras vistas de Floripa desde el micro","H",["C7","P1"],"Ace Pro o Osmo pegada al vidrio: playas, morros, el puente Hercílio Luz si aparece."),
   S("d29-6","act","Llegada al hotel: bajada del micro y entrada al lobby","F",["C1","RT4"],"Esperar adentro del lobby con el Ronin y grabar cómo entran y miran todo. Anotar la hora real (ej. 15:40) porque Hotelería lleva la hora en pantalla."),
   S("d29-7","act","Check-in y entrega de llaves","F",["C1","RT4"],"Detalle de la mano recibiendo la tarjeta o la llave, coordinadores repartiendo, risas. Planos cortos de 3–5 segundos."),
   S("d29-8","act","Primera entrada a la habitación","H",["C1","RT4"],"Osmo en mano, la cámara entra a la habitación junto con los chicos al abrir la puerta. Reacción, salto en la cama, salida al balcón."),
   S("d29-9","act","Fotos de habitaciones prolijas","H",["FO","C1"],"Antes de que se desarmen: cama, balcón, baño y vista. Fotos limpias para el banco y para Hotelería."),
-  S("d29-10","act","Entrega de kits","H",["C5","FO"],"Detalle del kit sobre la mesa, manos abriéndolo, chicos probándose la remera y mostrando lo que viene. Fotos de los chicos con el kit."),
+  S("d29-10","act","Entrega de kits","FH",["C5","FO"],"Detalle del kit sobre la mesa, manos abriéndolo, chicos probándose la remera y mostrando lo que viene. Fotos de los chicos con el kit."),
   S("d29-11","act","Reunión de bienvenida","F",["C5","C6"],"Plano general del salón con el grupo y los coordinadores al frente, y contraplano de caras atentas. Micrófono al que habla: las frases sobre cuidados y reglas sirven para Coordinación y Seguridad."),
   S("d29-12","act","Foto del equipo de coordinadores","H",["FO","C5"],"Todos juntos con la ropa de staff, en un lugar lindo del hotel."),
-  S("d29-16","act","El grupo saliendo del aeropuerto, desde arriba con el stick","H",["C7","P1"],"Ace Pro 2 en el stick extendido por encima de las cabezas, caminando en el medio del grupo. Parece un drone bajo. Encuadrar para que el palo quede fuera o en el borde."),
   S("d29-17","act","Timelapse del lobby durante el check-in","H",["C1","RT4"],"Ace Pro 2 fija en un rincón alto del lobby, en modo timelapse, 10–15 minutos: todos llegando, valijas, llaves. Después se retira para usarla en otra cosa."),
   S("d29-18","act","Vlog de llegada grabado por un coordinador","H",["C7","C5","RT4"],"Darle la Osmo Pocket a un coordinador en el micro para que se grabe: «¡Chicos, llegamos a Floripa!». Recordarle: horizontal y tomas de 10–20 segundos. Recuperarla al llegar al hotel."),
   S("d29-13","sun","Drone del hotel con la pileta y el mar","H",["C1","P1"],"Subida lenta desde la pileta hasta mostrar el hotel completo y el mar. Chequear antes la zona en DJI Fly. Si no se puede volar, toma desde el piso más alto."),
@@ -375,29 +373,28 @@ var DAYS=[
  eq:"Entrevistas: trípode, DJI Mic 2 y luz 60 W, a la sombra · Anotar la hora de cada toma del hotel",
  ed:"Esta noche se arma la selección de Hotelería (29/11 + 05/12, con la hora de cada toma). Se envía el 06/12 antes de las 12:00."},
 
-{id:"d06",wd:"Dom",dm:"06/12",date:"2026-12-06",dia:"Shopping · primeros regresos al aeropuerto",noche:"Floripa Club · Fiesta Vintage",
- goal:"Despedidas en el aeropuerto y la última noche: llanto, abrazos y el cierre emocional del video general.",
+{id:"d06",wd:"Dom",dm:"06/12",date:"2026-12-06",dia:"Shopping · primeros regresos",noche:"Floripa Club · Fiesta Vintage",
+ goal:"Despedidas y la última noche: llanto, abrazos y el cierre emocional del video general.",
  shots:[
   S("d06-1","act","Shopping","H",["C3"],"Bolsas, probadores, risas. Recorrida rápida, sin demorarse."),
-  S("d06-2","act","Valijas y micro al aeropuerto","F",["C7"],"Valijas en el lobby y la subida al micro."),
-  S("d06-3","act","Despedida en el aeropuerto","F",["C7","C5","P1"],"Abrazos con los coordinadores, últimos saludos y embarque. Plano general y caras."),
+  S("d06-2","act","Valijas y subida al micro","F",["C7"],"Valijas en el lobby y la subida al micro."),
   S("d06-4","act","Testimonio de cierre: el viaje en una palabra","F",["P1"],"Una sola palabra por persona, a cámara. Se editan en serie."),
-  S("d06-5","act","Fotos de despedida","H",["FO"],"Abrazos y el grupo con los coordinadores en el aeropuerto."),
-  S("d06-8","act","Abrazo grupal de despedida desde arriba con el stick","H",["P1","C5"],"Stick extendido sobre el abrazo grupal con los coordinadores en el aeropuerto."),
-  S("d06-9","act","Vlog de despedida grabado por un coordinador","H",["C7","P1"],"Darle la Osmo a un coordinador o pasajero: los saludos, las últimas palabras y el embarque."),
+  S("d06-5","act","Fotos de despedida","H",["FO"],"Abrazos y el grupo con los coordinadores en el hotel, antes de subir al micro."),
+  S("d06-8","act","Abrazo grupal de despedida desde arriba con el stick","H",["P1","C5"],"Stick extendido sobre el abrazo grupal con los coordinadores en el hotel, antes de subir al micro."),
+  S("d06-9","act","Vlog de despedida grabado por un coordinador","H",["C7","P1"],"Darle la Osmo a un coordinador o pasajero: los saludos y las últimas palabras."),
   S("d06-6","noc","Floripa Club: emoción de cierre","H",["P1","RT6","FO"],"Llanto, abrazos, grupos cantando. Retratos en cámara lenta y fotos."),
   S("d06-10","noc","Floripa Club desde arriba con el stick","H",["RT6","P1"],"Stick extendido en el centro de la pista en el momento más alto de la noche."),
   S("d06-7","noc","Escenario y papelitos: la toma de cierre","F",["C4","RT6"],"El momento más alto de la noche para cerrar el Real-Time de noche.")
  ],
- eq:"Aeropuerto: equipo liviano, la Osmo alcanza para interiores · Noche: luz 60 W para detalles",
+ eq:"Noche: luz 60 W para detalles",
  ed:"Antes de las 12:00: enviar la selección de Hotelería. Empezar a armar los Real-Time de Día y de Noche."},
 
-{id:"d07",wd:"Lun",dm:"07/12",date:"2026-12-07",dia:"Aeropuerto · regreso",noche:"—",
+{id:"d07",wd:"Lun",dm:"07/12",date:"2026-12-07",dia:"Regreso",noche:"—",
  goal:"Cerrar Transporte, enviar los Real-Time de Día y de Noche y dejar todo respaldado por duplicado.",
  shots:[
   S("d07-1","act","Salida del hotel y último micro","F",["C7"],"El hotel quedando atrás desde la ventanilla del micro."),
-  S("d07-2","act","Embarque y despegue","H",["C7","P1"],"Osmo en la ventanilla al despegar: Floripa quedándose atrás."),
-  S("d07-3","act","Fotos finales del grupo y del staff","H",["FO"],"Última foto grupal antes de embarcar."),
+  S("d07-2","act","Despegue desde la ventanilla","H",["C7","P1"],"Osmo en la ventanilla al despegar: Floripa quedándose atrás."),
+  S("d07-3","act","Fotos finales del grupo y del staff","H",["FO"],"Última foto grupal antes de salir del hotel."),
   S("d07-4","cie","Repasar las tomas de todo el viaje","F",[],"Ver la pestaña Todo el viaje y completar lo que falte."),
   S("d07-5","cie","Real-Time de Día enviado","F",["RT5"],"We Color, Ammo, P12, Joaquina y Agua Show."),
   S("d07-6","cie","Real-Time de Noche enviado","F",["RT6"],"Una toma fuerte de cada fiesta."),
@@ -455,7 +452,6 @@ var R={
 };
 var EX={
  "d29-1":E("Vlog","Osmo Pocket apoyada en la ventanilla",R.pres+": abre con el ala del avión desde la ventanilla."),
- "d29-2":E("Cinemática","A7 IV en el Ronin RS4",R.pres+": chico en el aeropuerto apuntando a cámara."),
  "d29-3":E("Foto","A7 IV · plano abierto",R.of+": la foto grupal masiva fue de sus publicaciones con más likes."),
  "d29-4":E("Comercial","A7 IV · DJI Mic 2 puesto en el coordinador",R.cru+": la coordinadora en el micro pregunta «¿cómo andan?» y pide un aplauso."),
  "d29-5":E("Vlog","Ace Pro 2 u Osmo Pocket pegada al vidrio",R.aft+": vistas desde el bus."),
@@ -463,7 +459,7 @@ var EX={
  "d29-7":E("Detalle","A7 IV · plano cerrado",R.cru+": detalle del check-in con papeles y pulseras."),
  "d29-8":E("Vlog POV","Osmo Pocket",R.pres+": interiores del hotel con movimiento."),
  "d29-9":E("Foto","A7 IV · plano abierto, en trípode para que salgan derechas",""),
- "d29-10":E("Detalle + foto","a6700 para video · A7 IV para fotos",R.cru+": detalle de la mochila y la carta de bienvenida."),
+ "d29-10":E("Detalle + foto","Video: filmmaker con su A7 IV · Fotos: híbrido con su A7 IV",R.cru+": detalle de la mochila y la carta de bienvenida."),
  "d29-11":E("Comercial","A7 IV · DJI Mic 2 en quien habla",R.cru+": charla de la coordinadora al grupo con micrófono."),
  "d29-12":E("Foto","A7 IV · plano abierto",R.man+": foto grupal del staff."),
  "d29-13":E("Drone","DJI Mini 4 Pro",R.pres+": drone sobre el hotel con la pileta."),
@@ -540,7 +536,6 @@ var EX={
  "d05-10":E("Foto + noche","A7 IV · plano abierto",""),
  "d06-1":E("Vlog","Osmo Pocket",R.of+": el día de shopping «no apto para padres»."),
  "d06-2":E("Comercial","A7 IV en el Ronin RS4",""),
- "d06-3":E("Cinemática","A7 IV · plano cerrado",R.cru+": despedida y charla de cierre."),
  "d06-4":E("Testimonio","A7 IV · DJI Mic 2 con logo",R.venta+": cierre con testimonios."),
  "d06-5":E("Foto","A7 IV",""),
  "d06-6":E("Cámara lenta + foto","A7 IV · primer plano, en 50p",R.gala+": abrazos con llanto en cámara lenta."),
@@ -558,7 +553,6 @@ var EX={
  "tv-9":E("Cámara lenta","A7 IV · primer plano, en 50p",R.man+": retratos mirando a cámara."),
  "tv-10":E("Noche","A7 IV",R.noct),
  "tv-11":E("Vlog","A7 IV en el Ronin RS4",""),
- "d29-16":E("Desde arriba","Ace Pro 2 en el stick extendido",""),
  "d29-17":E("Timelapse","Ace Pro 2 fija en un rincón alto",R.chill+": el movimiento del hotel."),
  "d29-18":E("Vlog de coordinador","Osmo Pocket en manos de un coordinador",R.cru+": la coordinadora grabándose en selfie al llegar."),
  "d30-15":E("Timelapse","Ace Pro 2 fija arriba del buffet",R.gas+": el movimiento del buffet."),
@@ -595,7 +589,7 @@ var EX={
 function devOf(x){if(!x)return null;var e=x.eq,st=x.st;
   if(/Timelapse/.test(st))return "Timelapse";if(/^Foto/.test(st))return "Fotos";if(/manos de/.test(e)&&/Osmo/.test(e))return "Osmo en manos de un pasajero";
   if(/stick/.test(e))return "Ace Pro 2 en el stick";if(/pechera/.test(e))return "Ace Pro 2 en el pecho";if(/sumergida|al ras del agua/.test(e))return "Ace Pro 2 en el agua";
-  if(/Mini 4 Pro/.test(e))return "Drone";if(/Osmo/.test(e))return "Osmo Pocket";if(/Ace Pro/.test(e))return "Ace Pro 2";if(/Mic 2/.test(e))return "Micrófono";if(/A7 IV|a6700/.test(e))return "Cámara principal";return null}
+  if(/Mini 4 Pro/.test(e))return "Drone";if(/Osmo/.test(e))return "Osmo Pocket";if(/Ace Pro/.test(e))return "Ace Pro 2";if(/Mic 2/.test(e))return "Micrófono";if(/A7 IV/.test(e))return "Cámara principal";return null}
 function anglesOf(list){var o=[];list.forEach(function(s){var d=devOf(EX[s.id]);if(d&&o.indexOf(d)<0)o.push(d)});return o}
 var WHO={F:"Filmmaker",H:"Fotógrafo · Híbrido",E:"Editor"};
 
@@ -729,14 +723,14 @@ function viewEstilo(){
   var c=[
    ["De día","Color cálido y de cine. En hotel y comida, ritmo pausado: 3–4 cortes cada 10 segundos.",0],
    ["De noche","Colores saturados: rojo, magenta, cian. Corte rápido: 6–8 cada 10 segundos.",1],
-   ["Reacciones antes que paisajes","En cada llegada (aeropuerto, Agua Show, P12, playa) grabar primero las caras. Es lo que mejor funciona en OneFive y Floripa El Festival.",0],
+   ["Reacciones antes que paisajes","En cada llegada (hotel, Agua Show, P12, playa) grabar primero las caras. Es lo que mejor funciona en OneFive y Floripa El Festival.",0],
    ["Retratos en cámara lenta","3 o 4 por día mirando a cámara, en 50p. Sirven para todas las piezas y para el cierre.",0],
    ["Micrófono de WhyNot","Preguntas cortas: ¿de dónde son? ¿Qué fue lo mejor de hoy? Contale a tu mamá cómo está todo.",0],
    ["Drone al atardecer","Rasante sobre el mar, beach club con la pileta llena, dunas de Joaquina.",0],
    ["Hora en pantalla","Para el vlog de Hotelería: anotar la hora real de cada toma.",0],
    ["Palabras gigantes","Para el vlog de Gastronomía: DESAYUNO · ALMUERZO · BUFFET a pantalla completa.",0],
    ["Detalles","Pulsera, llave, kit, plato, pies en la arena, entrada a la fiesta. POV con la Ace Pro.",0],
-   ["Foto grupal masiva","Una por lugar icónico: aeropuerto, Agua Show, Joaquina, P12. Cierre ideal de las piezas.",0]
+   ["Foto grupal masiva","Una por lugar icónico: Agua Show, Joaquina, P12. Cierre ideal de las piezas.",0]
   ];
   return '<div class="eyebrow">Referencias del cliente, Floripa El Festival y OneFive</div><h1>Estilo y recursos</h1><div class="grid">'+
    c.map(function(x){return '<div class="card'+(x[2]?" dark":"")+'"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div>'}).join("")+'</div>'+
@@ -749,12 +743,12 @@ function viewRutina(){
   return '<div class="eyebrow">Todos los días</div><h1>Rutina y seteo</h1><p class="lead">Una guía para repetir cada día: se puede tildar y destildar.</p>'+
   '<h2>Antes de salir <span class="hr">10:00–12:00</span></h2><div class="list">'+cl("ru-1","Descargar todas las tarjetas de la noche anterior")+cl("ru-2","Copiar a los 2 discos")+cl("ru-3","Enviar al editor la selección que toque")+cl("ru-4","Baterías cargadas y tarjetas vacías")+cl("ru-5","Confirmar horarios con el coordinador")+cl("ru-6","Chequear el clima y la zona del drone")+'</div>'+
   '<h2>Al volver de la fiesta</h2><div class="list">'+cl("ru-7","Todo a cargar: cámaras, drone, micrófonos, luz")+cl("ru-8","Tildar las tareas hechas y anotar pendientes en las notas del día")+'</div>'+
-  '<h2>Carpetas <span class="hr">IGUAL EN LOS 2 DISCOS</span></h2><div class="scroll"><table><tr><td class="mono">FLORIPA_2026/DIA01_2911/FILMMAKER_A7IV</td><td>También HIBRIDO_A7IV · HIBRIDO_A6700 · DRONE · ACE · OSMO · AUDIO · FOTOS</td></tr><tr><td class="mono">FLORIPA_2026/ENVIOS/01_PARQUE</td><td>Selección para el editor + un txt con la idea y el orden</td></tr></table></div>'+
+  '<h2>Carpetas <span class="hr">IGUAL EN LOS 2 DISCOS</span></h2><div class="scroll"><table><tr><td class="mono">FLORIPA_2026/DIA01_2911/FILMMAKER_A7IV</td><td>También HIBRIDO_A7IV · DRONE · ACE · OSMO · AUDIO · FOTOS</td></tr><tr><td class="mono">FLORIPA_2026/ENVIOS/01_PARQUE</td><td>Selección para el editor + un txt con la idea y el orden</td></tr></table></div>'+
   '<h2>Seteo de cámara <span class="hr">TODO HORIZONTAL</span></h2><div class="scroll"><table>'+
   [["Base","4K 25p · obturador 1/50 · XAVC HS 10-bit"],["Cámara lenta","4K 50p · 1/100 · se ralentiza en edición"],["Sol sin ND","ISO 100 · f/8–11 · mejor en hora dorada"],["Drone","4K 25p/50p · horizontal · zona chequeada en DJI Fly"],["Fotos","RAW + JPG · mismo balance de blancos en las dos cámaras · 1/1000 para acción"],["Audio","DJI Mic 2 grabando también interno, como respaldo"]].map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td class="mono">'+esc(r[1])+'</td></tr>'}).join("")+'</table></div>'+
   '<h2>Equipo y roles</h2><div class="grid">'+
   '<div class="card"><div class="row"><h3>Filmmaker</h3></div><p>Dirección y contraparte del cliente y los coordinadores. Todo el video horizontal con A7 IV, Ronin y DJI Mic 2. Testimonios y entrevistas. Decide qué va al editor.</p></div>'+
-  '<div class="card"><div class="row"><h3>Fotógrafo · Híbrido</h3></div><p>Todo el banco de fotos con A7 IV y a6700. Además drone, Ace Pro 2 y Osmo: POV, vlog, aéreas y retratos en cámara lenta.</p></div>'+
+  '<div class="card"><div class="row"><h3>Fotógrafo · Híbrido</h3></div><p>Todo el banco de fotos con A7 IV. Además drone, Ace Pro 2 y Osmo: POV, vlog, aéreas y retratos en cámara lenta.</p></div>'+
   '<div class="card"><div class="row"><h3>Editor</h3></div><p>A distancia. Monta cada Real-Time en 24/48 h y lo envía al cliente. Después edita las piezas finales.</p></div>'+
   '<div class="card"><h3>Coordinadores WhyNot</h3><p>Avisan horarios, accesos y cambios. Pedir uno de referencia el primer día.</p></div></div>';
 }
