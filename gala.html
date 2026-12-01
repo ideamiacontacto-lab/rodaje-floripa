@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<title>Guía Fiesta de Gala</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: guía de rodaje para usar en el celular de noche. Una columna, casillas grandes, lo hecho se tacha. Negro y amarillo Ideamia, igual que el sitio del rodaje. */
+:root{
+  --bg:#FFFFFF; --ink:#0B0B0A; --muted:#6B6A63; --line:#E6E5DF; --panel:#F3F3EF;
+  --y:#F9E92D; --on-y:#0B0B0A; --h:#2B5FE8; --done:#1E8E4E;
+  --display:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D0D0C; --ink:#F2F2EE; --muted:#9C9B93; --line:#2A2A27; --panel:#181816; --h:#6F98FF; --done:#4CC983; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D0D0C; --ink:#F2F2EE; --muted:#9C9B93; --line:#2A2A27; --panel:#181816; --h:#6F98FF; --done:#4CC983; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--display);font-size:16px;line-height:1.45;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--h);outline-offset:2px}
+button{font:inherit;color:inherit}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;padding-block:12px 10px}
+.top .ttl{min-width:0;flex:1}
+.top .ttl b{display:block;font-weight:800;font-size:19px;letter-spacing:-.01em;line-height:1.1}
+.top .ttl span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.count{font-family:var(--mono);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--panel);border-radius:3px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;width:0;background:var(--y);transition:width .25s}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:10px}
+.chip{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.sync{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:0 0 auto}
+.sync.ok i{background:var(--done)}
+
+main{padding-block:18px 48px}
+h1{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 6px;max-width:60ch}
+.spec{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0}
+h2{font-size:21px;font-weight:800;letter-spacing:-.01em;margin:30px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--muted)}
+.list{border-top:2px solid var(--ink)}
+.item{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.item input{appearance:none;-webkit-appearance:none;width:28px;height:28px;border:2px solid var(--ink);border-radius:7px;margin:1px 0 0;cursor:pointer;display:grid;place-content:center;background:var(--bg);flex:0 0 auto}
+.item input:checked{background:var(--y);border-color:var(--y)}
+.item input:checked::after{content:"";width:8px;height:14px;border:solid var(--on-y);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.item label{min-width:0;cursor:pointer}
+.item .t{display:block;font-weight:700;font-size:17px;line-height:1.25}
+.item .n{display:block;color:var(--muted);font-size:14.5px;margin-top:4px}
+.item .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-family:var(--mono);font-size:11.5px;padding:2px 7px;border-radius:4px;background:var(--panel);color:var(--ink)}
+.tag.pri{background:var(--y);color:var(--on-y);font-weight:500}
+.tag.mia{border:1.5px solid var(--ink);background:transparent;padding:1px 6px}
+.item.done .t{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.item.done .n{text-decoration:line-through;opacity:.7}
+.item.done .tags{opacity:.5}
+.empty{padding:22px 0;color:var(--muted)}
+.note{background:var(--panel);border-radius:10px;padding:14px 16px;margin-top:30px;font-size:15px}
+.note b{display:block;margin-bottom:4px}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+</style>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="ttl"><b>Fiesta de Gala</b><span>Real-Time · Mar 01/12</span></div>
+      <div class="count" id="count">0 / 0</div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="tools">
+      <button class="chip" id="f-pri" aria-pressed="false">Solo prioridad</button>
+      <button class="chip" id="f-pend" aria-pressed="false">Ocultar hechas</button>
+      <div class="sync" id="sync"><i></i><span>Solo en este dispositivo</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Ideas para el video de la Gala</h1>
+  <p class="lead">Tildá cada toma cuando la tengas: queda tachada. Con las cinco de prioridad ya alcanza para armar el minuto.</p>
+  <p class="spec">Hasta 1:00 · solo música · 16:9 con barras negras · todo horizontal</p>
+  <div id="view"></div>
+  <div class="note"><b>Para que el montaje salga solo</b>Repetir un mismo recurso con mucha gente rinde más que diez recursos distintos: el desfile de looks, la mirada a cámara o el barrido, hechos con diez personas, ya son medio video.</div>
+</main>
+
+<script>
+(function(){
+"use strict";
+var SECTIONS=[
+ {n:"Previa en el hotel",h:"antes de salir",items:[
+  {id:"g-desfile",t:"Desfile de looks con cámara fija",n:"Súper angular en trípode. Marcar una cruz en el piso con cinta: cada uno pasa, frena ahí y hace un gesto (giro, acomodarse el saco, mirada). No tocar encuadre ni foco entre uno y otro. En edición, cortes al golpe de la música con todos en la misma posición.",eq:"A7 IV · trípode",mia:1,pri:1},
+  {id:"g-celu",t:"POV de fotos con el celular y el SmallRig",n:"Celular con el agarre y el lente angular, en horizontal. Que posen y se saquen fotos como si la cámara fuera el fotógrafo. En edición se congela el cuadro con flash blanco y sonido de obturador, y se puede mostrar la foto real del híbrido.",eq:"Celular · SmallRig",mia:1},
+  {id:"g-detalles",t:"Detalles en cadena",n:"Planos cerrados de dos segundos: nudo de corbata, cierre del vestido, perfume, zapatos, labial, reloj. Es la apertura del video.",eq:"A7 IV · luz 60 W",pri:1},
+  {id:"g-espejo",t:"Espejo",n:"Por encima del hombro mientras se terminan de arreglar. Al final miran al lente a través del espejo.",eq:"A7 IV"},
+  {id:"g-ascensor",t:"Antes y después en el ascensor",n:"Cámara fija afuera, en trípode, sin mover el encuadre. Toma 1: entran al ascensor de espaldas con la ropa común y se cierra la puerta. Toma 2: se abre la puerta y salen vestidos de gala caminando hacia cámara. Hacerlo con un grupo de mujeres y otro de hombres. El corte va en la puerta cerrada.",eq:"A7 IV · trípode · 50p en la salida"}
+ ]},
+ {n:"Llegada",h:"micro y entrada al salón",items:[
+  {id:"g-secuencia",t:"Entrada al salón en plano secuencia",n:"Seguir a un grupo de espaldas desde la puerta hasta que se abre el salón lleno. Una sola toma, sin cortar.",eq:"A7 IV · Ronin",pri:1},
+  {id:"g-reaccion",t:"Reacción al entrar",n:"Ya adentro, apuntando a la puerta: las caras cuando ven el lugar.",eq:"A7 IV"}
+ ]},
+ {n:"Pista",h:"la fiesta",items:[
+  {id:"g-ronda",t:"Ronda de amigos con el stick",n:"Osmo Pocket en el stick, en el centro de un círculo de amigos, girando lento sobre sus caras. Rinde mejor que la Ace con poca luz.",eq:"Osmo Pocket · stick",pri:1},
+  {id:"g-selfie",t:"La cámara en manos de ellos",n:"Darle la Ace a uno que baile con ella en modo selfie, treinta segundos. Recordarle: horizontal.",eq:"Ace Pro 2"},
+  {id:"g-brindis",t:"Brindis desde abajo",n:"Cámara debajo de las copas mirando hacia arriba mientras chocan.",eq:"Ace Pro 2 o A7 IV"},
+  {id:"g-barrido",t:"Barridos para cortar",n:"Terminar varias tomas con un giro rápido hacia un costado y empezar la siguiente con el mismo giro. Son transiciones que ya vienen hechas.",eq:"A7 IV"},
+  {id:"g-papelitos",t:"Papelitos en cámara lenta",n:"Primer plano de una cara mirando hacia arriba mientras caen.",eq:"A7 IV · 50p"}
+ ]},
+ {n:"Cierre emocional",h:"es la fiesta de despedida",items:[
+  {id:"g-abrazos",t:"Abrazos en cámara lenta",n:"Llanto, abrazos largos, grupos cantando abrazados. Primeros planos.",eq:"A7 IV · 50p",pri:1},
+  {id:"g-mirada",t:"Mirada a cámara, uno por uno",n:"Tres segundos mirando al lente sin hablar. Con diez personas distintas queda el cierre del video.",eq:"A7 IV · 50p"},
+  {id:"g-grupal",t:"Foto grupal con disparo",n:"Todo el grupo posando: el flash de la foto del híbrido es el corte final a logo.",eq:"A7 IV · flash del híbrido"}
+ ]}
+];
+var ALL=[];SECTIONS.forEach(function(s){s.items.forEach(function(i){ALL.push(i)})});
+
+var checks={}, db=null, LS="gala-guia-v1", ui={pri:false,pend:false};
+function lsGet(k,def){try{var v=localStorage.getItem(LS+":"+k);return v?JSON.parse(v):def}catch(e){return def}}
+function lsSet(k,v){try{localStorage.setItem(LS+":"+k,JSON.stringify(v))}catch(e){}}
+checks=lsGet("checks",{});
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function setSync(ok,msg){var el=document.getElementById("sync");el.className="sync"+(ok?" ok":"");el.lastChild.textContent=msg}
+
+function row(i){
+  var on=!!checks[i.id];
+  return '<div class="item'+(on?" done":"")+'"><input type="checkbox" id="ck-'+i.id+'" data-ck="'+i.id+'"'+(on?" checked":"")+'>'+
+   '<label for="ck-'+i.id+'"><span class="t">'+esc(i.t)+'</span><span class="n">'+esc(i.n)+'</span>'+
+   '<span class="tags">'+(i.pri?'<span class="tag pri">PRIORIDAD</span>':'')+(i.mia?'<span class="tag mia">TU IDEA</span>':'')+'<span class="tag">'+esc(i.eq)+'</span></span></label></div>';
+}
+function render(){
+  var html="";
+  SECTIONS.forEach(function(s){
+    var its=s.items.filter(function(i){return (!ui.pri||i.pri)&&(!ui.pend||!checks[i.id])});
+    if(!its.length)return;
+    var d=s.items.filter(function(i){return checks[i.id]}).length;
+    html+='<h2>'+esc(s.n)+' <small>'+esc(s.h)+' · '+d+'/'+s.items.length+'</small></h2><div class="list">'+its.map(row).join("")+'</div>';
+  });
+  document.getElementById("view").innerHTML=html||'<div class="empty">No queda nada con este filtro.</div>';
+  var done=ALL.filter(function(i){return checks[i.id]}).length;
+  document.getElementById("count").textContent=done+" / "+ALL.length;
+  document.getElementById("bar").style.width=(ALL.length?done*100/ALL.length:0)+"%";
+  document.getElementById("f-pri").setAttribute("aria-pressed",ui.pri);
+  document.getElementById("f-pend").setAttribute("aria-pressed",ui.pend);
+}
+function toggle(id,val){
+  if(val)checks[id]=true;else delete checks[id];
+  if(db){db.doc("checks/"+id).set({v:val,at:Date.now()}).catch(function(){setSync(false,"No se guardó el último cambio")})}
+  else lsSet("checks",checks);
+  render();
+}
+document.getElementById("view").addEventListener("change",function(e){var id=e.target.getAttribute&&e.target.getAttribute("data-ck");if(id)toggle(id,e.target.checked)});
+document.getElementById("f-pri").addEventListener("click",function(){ui.pri=!ui.pri;render()});
+document.getElementById("f-pend").addEventListener("click",function(){ui.pend=!ui.pend;render()});
+render();
+
+if(window.claude&&window.claude.use){
+  window.claude.use("db").then(function(d){
+    if(!d){setSync(false,"Solo en este dispositivo");return}
+    db=d;setSync(false,"Conectando…");
+    var timer=setTimeout(function(){setSync(false,"Sin conexión: puede estar desactualizado")},10000);
+    db.collection("checks").onSnapshot(function(snap){
+      var c={};snap.docs.forEach(function(doc){var x=doc.data();if(x&&x.v)c[doc.id]=true});checks=c;
+      if(!snap.metadata.fromCache){clearTimeout(timer);setSync(true,"Compartido en vivo")}
+      render();
+    },function(){clearTimeout(timer);setSync(false,"Sin sincronizar")});
+  }).catch(function(){setSync(false,"Solo en este dispositivo")});
+}
+})();
+</script>
+
+</body>
+</html>
